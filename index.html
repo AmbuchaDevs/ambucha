@@ -100,7 +100,10 @@
   }
   .nav{max-width:var(--maxw);margin:0 auto;padding:15px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
   .nav-left{justify-self:start}
-  .nav-right{justify-self:end}
+  .nav-right{justify-self:end;display:flex;align-items:center;gap:10px}
+  body .btn.nav-shop{background:transparent;color:var(--ink);border-color:var(--ink)}
+  body .btn.nav-shop:hover,body .btn.nav-shop:focus-visible{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  @media(max-width:760px){.nav-shop{display:none!important}}
   .nav .wordmark{justify-self:center}
   .wordmark{font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);font-weight:440;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1}
   .nav-cta{padding:15px 32px;font-size:12px;letter-spacing:.16em}
@@ -283,7 +286,7 @@
   .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(1){transform:translateY(5px) rotate(45deg)}
   .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(2){opacity:0}
   .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
-  .menu-panel{position:absolute;top:calc(100% + 12px);right:0;min-width:236px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:1px;box-shadow:0 30px 60px -28px rgba(25,19,17,.38);z-index:80}
+  .menu-panel{position:absolute;top:calc(100% + 12px);left:0;min-width:236px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:1px;box-shadow:0 30px 60px -28px rgba(25,19,17,.38);z-index:80}
   .menu-panel[hidden]{display:none}
   .menu-panel a{padding:11px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .18s ease}
   .menu-panel a:hover{background:rgba(25,19,17,.05)}
@@ -409,6 +412,7 @@
           <span data-i18n="nav.menu">Menu</span>
         </button>
         <div class="menu-panel" id="menu-panel" hidden>
+          <a href="https://shop.ambucha.com" data-i18n="nav.shop">Shop</a>
           <a href="#flavors" data-i18n="nav.flavors">Flavors</a>
           <a href="#story" data-i18n="nav.made">How it's made</a>
           <a href="#horeca" data-i18n="nav.horeca">For horeca</a>
@@ -420,6 +424,7 @@
     </div>
     <a class="wordmark" href="#top">ambucha</a>
     <div class="nav-right">
+      <a class="btn nav-cta nav-shop" href="https://shop.ambucha.com" data-i18n="nav.shop">Shop</a>
       <a class="btn solid nav-cta" href="ambucha-order.html" data-i18n="nav.cta">Get ambucha</a>
     </div>
   </nav>
@@ -691,6 +696,7 @@
       <div class="foot-col">
         <h4 data-i18n="foot.explore">Explore</h4>
         <a class="foot-cta" href="ambucha-order.html" data-i18n="nav.cta">Get ambucha</a>
+        <a href="https://shop.ambucha.com" data-i18n="nav.shop">Shop</a>
         <a href="#flavors" data-i18n="nav.flavors">Flavors</a>
         <a href="#story" data-i18n="nav.made">How it's made</a>
         <a href="#horeca" data-i18n="nav.horeca">For horeca</a>
@@ -1328,7 +1334,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 <script>
 (function(){
   const NL = {
-    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.about":"Over ons","nav.pour":"Verkooppunten","nav.gallery":"Galerie","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.menu":"Menu","nav.cta":"Bestel ambucha",
+    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.about":"Over ons","nav.pour":"Verkooppunten","nav.gallery":"Galerie","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.menu":"Menu","nav.cta":"Bestel ambucha","nav.shop":"Webshop",
     "gate.text":"ambucha bevat 4,5% alcohol. Bevestig dat je 18 jaar of ouder bent om verder te gaan.","gate.yes":"Ik ben 18 of ouder","gate.no":"Ik ben jonger dan 18","gate.note":"Geen 18, geen alcohol · Drink met mate",
     "hero.eyebrow":"Groene thee gefermenteerd · 4,5% alc","hero.title":"Hard kombucha,<br>gewoon <em id='hero-word'>heerlijk</em>","hero.sub":"Biologische sencha groene thee, een levende cultuur en echt fruit, gefermenteerd tot een lichte, sprankelende drank van 4,5% alc.","hero.hint":"Sleep om te draaien",
     "spec.alc":"Alc / vol","spec.can":"Slank blikje","spec.kcal":"kcal per blik","spec.preservatives":"Conserveringsmiddelen",

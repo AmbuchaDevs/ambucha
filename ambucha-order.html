@@ -33,7 +33,10 @@
   header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--cream) 86%,transparent);border-bottom:1px solid var(--line)}
   .nav{max-width:var(--maxw);margin:0 auto;padding:15px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
   .nav-left{justify-self:start}
-  .nav-right{justify-self:end}
+  .nav-right{justify-self:end;display:flex;align-items:center;gap:10px}
+  body .btn.nav-shop{background:transparent;color:var(--ink);border-color:var(--ink)}
+  body .btn.nav-shop:hover,body .btn.nav-shop:focus-visible{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  @media(max-width:760px){.nav-shop{display:none!important}}
   .nav .wordmark{justify-self:center}
   .wordmark{font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);font-weight:440;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1}
   .nav-cta{padding:15px 32px;font-size:12px;letter-spacing:.16em}
@@ -54,7 +57,7 @@
   .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(1){transform:translateY(5px) rotate(45deg)}
   .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(2){opacity:0}
   .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
-  .menu-panel{position:absolute;top:calc(100% + 12px);right:0;min-width:236px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:1px;box-shadow:0 30px 60px -28px rgba(25,19,17,.38);z-index:80}
+  .menu-panel{position:absolute;top:calc(100% + 12px);left:0;min-width:236px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:1px;box-shadow:0 30px 60px -28px rgba(25,19,17,.38);z-index:80}
   .menu-panel[hidden]{display:none}
   .menu-panel a{padding:11px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .18s ease}
   .menu-panel a:hover{background:rgba(25,19,17,.05)}
@@ -71,6 +74,7 @@
   h1 em{font-style:italic;font-weight:420;background:linear-gradient(100deg,var(--fx-a),var(--fx-b));-webkit-background-clip:text;background-clip:text;color:transparent}
   h1 em.plain{font-style:normal;background:none;-webkit-text-fill-color:currentColor;color:inherit}
   .order-lead{margin:22px 0 0;max-width:44ch;font-size:16px;line-height:1.7;color:var(--ink-soft)}
+  .order-lead a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
   .order-meta{display:flex;gap:22px;margin-top:26px;font-size:14px;flex-wrap:wrap}
   .order-meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
   .order-meta a:hover{border-color:var(--fx-a)}
@@ -106,6 +110,7 @@
           <span data-i18n="nav.menu">Menu</span>
         </button>
         <div class="menu-panel" id="menu-panel" hidden>
+          <a href="https://shop.ambucha.com" data-i18n="nav.shop">Shop</a>
           <a href="index.html#flavors" data-i18n="nav.flavors">Flavors</a>
           <a href="index.html#story" data-i18n="nav.made">How it's made</a>
           <a href="index.html#horeca" data-i18n="nav.horeca">For horeca</a>
@@ -117,6 +122,7 @@
     </div>
     <a class="wordmark" href="index.html#top">ambucha</a>
     <div class="nav-right">
+      <a class="btn nav-cta nav-shop" href="https://shop.ambucha.com" data-i18n="nav.shop">Shop</a>
       <a class="btn solid nav-cta" href="ambucha-order.html" aria-current="page" id="nav-cta" data-i18n="nav.cta">Get ambucha</a>
     </div>
   </nav>
@@ -127,7 +133,7 @@
     <div>
       <div class="sec-eyebrow" data-i18n="order.eyebrow">Get ambucha</div>
       <h1 data-i18n="order.title">Order <em class="plain">ambucha.</em></h1>
-      <p class="order-lead" data-i18n="order.lead">Running a bar, shop or event, or just want a case at home? Tell us what you're after and we'll get back with pricing and delivery. Our online shop is on its way, in the meantime we handle orders personally.</p>
+      <p class="order-lead" data-i18n="order.lead">Running a bar, shop or event? Tell us what you're after and we'll get back with pricing and delivery. Just want a box at home? Order it in our <a href="https://shop.ambucha.com">webshop</a>.</p>
       <div class="order-meta">
         <a href="mailto:info@ambucha.com">info@ambucha.com</a>
         <a href="https://instagram.com/drinkambucha" target="_blank" rel="noopener">@drinkambucha</a>
@@ -180,9 +186,9 @@
 /* language toggle (EN/NL) */
 (function(){
   var NL = {
-    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.pour":"Verkooppunten","nav.gallery":"Galerie","nav.about":"Over ons","nav.menu":"Menu","nav.cta":"Bestel ambucha",
+    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.pour":"Verkooppunten","nav.gallery":"Galerie","nav.about":"Over ons","nav.menu":"Menu","nav.cta":"Bestel ambucha","nav.shop":"Webshop",
     "order.eyebrow":"","order.title":"Bestel <em class='plain'>ambucha.</em>",
-    "order.lead":"Heb je een bar, winkel of evenement, of wil je gewoon een krat thuis hebben? Laat ons weten wat je zoekt en we nemen contact met je op over de prijs en levering. Onze webshop is in ontwikkeling, tot die tijd verwerken we bestellingen persoonlijk.",
+    "order.lead":"Heb je een bar, winkel of evenement? Laat ons weten wat je zoekt en we nemen contact met je op over prijs en levering. Wil je gewoon een doos thuis? Bestel die in onze <a href='https://shop.ambucha.com'>webshop</a>.",
     "order.name":"Naam","order.company":"Bedrijf / zaak","order.email":"E-mail","order.emailPh":"jij@email.nl",
     "order.type":"Bestellen als","order.type1":"Zaak / horeca","order.type2":"Winkel / retailer","order.type3":"Evenement","order.type4":"Thuis",
     "order.msg":"Wat wil je bestellen? <span class='opt'>(aantal, smaken, timing)</span>","order.msgPh":"Vertel ons hoeveel je wilt, welke smaken en timing",
