@@ -108,6 +108,7 @@
   .foot{max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
   .foot .wordmark{font-size:30px}
   .foot-legal{font-size:12px;color:var(--ink-soft);max-width:60ch}
+  .foot-legal a{color:inherit;text-underline-offset:3px}
   .foot-legal .nix{font-weight:700}
 </style>
 </head>
@@ -196,7 +197,7 @@
             <textarea id="gf-msg" name="msg" rows="3" placeholder="A link to your work, a question…" data-i18n-ph="guest.msgPh"></textarea>
           </div>
           <button type="submit" class="btn solid" data-i18n="guest.submit">Join the guest list</button>
-          <p class="guest-note" data-i18n="guest.note">We'll only use this to invite you to Gallery events.</p>
+          <p class="guest-note" data-i18n="guest.note">We'll only use this to invite you to Gallery events. See our <a href="ambucha-privacy.html">privacy statement</a>.</p>
           <p class="guest-success" id="guest-success" hidden data-i18n="guest.success">Thanks! You're on the list, we'll be in touch about the next event.</p>
         </form>
       </div>
@@ -208,7 +209,8 @@
   <div class="foot">
     <a class="wordmark" href="index.html#top">ambucha</a>
     <div class="foot-legal">
-      <span>© 2026 Ambucha B.V. · Amsterdam, NL (EU) · info@ambucha.com</span><br>
+      <span>© 2026 Ambucha B.V. · Hasebroekstraat 11-3, 1053 CL Amsterdam · KvK 42092734 · Btw / VAT NL869681357B01 · info@ambucha.com</span><br>
+      <span><a href="ambucha-privacy.html">Privacy &amp; cookies</a> · <a href="https://shop.ambucha.com/policies/terms-of-service" data-i18n="foot.terms">Webshop terms</a></span><br>
       <span class="nix">NIX18 · Geen 18, geen alcohol · Drink responsibly</span>
     </div>
   </div>
@@ -218,7 +220,7 @@
 /* language toggle (EN/NL) */
 (function(){
   var NL = {
-    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.pour":"Verkooppunten","nav.gallery":"Galerie","nav.about":"Over ons","nav.menu":"Menu","nav.cta":"Voor horeca","nav.shop":"Webshop",
+    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.pour":"Verkooppunten","nav.gallery":"Galerie","nav.about":"Over ons","foot.terms":"Voorwaarden webshop","nav.menu":"Menu","nav.cta":"Voor horeca","nav.shop":"Webshop",
     "g.eyebrow":"De Galerie","g.title":"We steunen<br><em>kleine kunstenaars.</em>",
     "g.lead":"Bij ambucha geloven we dat de culturele en creatieve sector alles in beweging houdt, het is waar nieuwe ideeën, nieuwe muziek en nieuwe beelden vandaan komen, en de wereld waarin ons merk zich het meest thuis voelt. Daarom investeren we een deel van wat we verdienen terug in die sector.",
     "g.body1":"Dat doen we via The Gallery: ons eigen platform waar we opkomende kunstenaars een podium geven. We organiseren Gallery-avonden, dekken de kosten en brengen makers rechtstreeks in contact met kopers. Elk jaar geven we tien kunstenaars een plek in The Gallery en op onze social media.",
@@ -230,7 +232,7 @@
     "guest.name":"Je naam","guest.email":"E-mail","guest.emailPh":"jij@email.nl",
     "guest.role":"Ik doe mee als","guest.role1":"Gast","guest.role2":"Kunstenaar","guest.role3":"Koper / galerie",
     "guest.msg":"Nog iets toe te voegen? <span class='opt'>(optioneel)</span>","guest.msgPh":"Een link naar je werk, een vraag…",
-    "guest.submit":"Meld je aan voor de gastenlijst","guest.note":"We gebruiken dit alleen om je uit te nodigen voor Gallery-evenementen.",
+    "guest.submit":"Meld je aan voor de gastenlijst","guest.note":"We gebruiken dit alleen om je uit te nodigen voor Gallery-evenementen. Lees onze <a href='ambucha-privacy.html'>privacyverklaring</a>.",
     "guest.success":"Bedankt! Je staat op de lijst, we nemen contact op over het volgende evenement."
   };
   function apply(l){

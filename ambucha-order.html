@@ -93,6 +93,7 @@
   .foot{max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
   .foot .wordmark{font-size:30px}
   .foot-legal{font-size:12px;color:var(--ink-soft);max-width:60ch}
+  .foot-legal a{color:inherit;text-underline-offset:3px}
   .foot-legal .nix{font-weight:700}
 </style>
 </head>
@@ -166,7 +167,7 @@
         <textarea id="of-msg" name="msg" rows="3" placeholder="Tell us how many you would like, flavours, and timing" data-i18n-ph="order.msgPh"></textarea>
       </div>
       <button type="submit" class="btn solid" data-i18n="order.submit">Send order enquiry</button>
-      <p class="order-note" data-i18n="order.note">We'll reply to the email you provide, usually within two working days.</p>
+      <p class="order-note" data-i18n="order.note">We'll reply to the email you provide, usually within two working days. See our <a href="ambucha-privacy.html">privacy statement</a>.</p>
       <p class="order-success" id="order-success" hidden data-i18n="order.success">Thanks! Your enquiry is on its way, we'll be in touch soon.</p>
     </form>
   </section>
@@ -176,7 +177,8 @@
   <div class="foot">
     <a class="wordmark" href="index.html#top">ambucha</a>
     <div class="foot-legal">
-      <span>© 2026 Ambucha B.V. · Amsterdam, NL (EU) · info@ambucha.com</span><br>
+      <span>© 2026 Ambucha B.V. · Hasebroekstraat 11-3, 1053 CL Amsterdam · KvK 42092734 · Btw / VAT NL869681357B01 · info@ambucha.com</span><br>
+      <span><a href="ambucha-privacy.html">Privacy &amp; cookies</a> · <a href="https://shop.ambucha.com/policies/terms-of-service" data-i18n="foot.terms">Webshop terms</a></span><br>
       <span class="nix">NIX18 · Geen 18, geen alcohol · Drink responsibly</span>
     </div>
   </div>
@@ -186,13 +188,13 @@
 /* language toggle (EN/NL) */
 (function(){
   var NL = {
-    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.pour":"Verkooppunten","nav.gallery":"Galerie","nav.about":"Over ons","nav.menu":"Menu","nav.cta":"Voor horeca","nav.shop":"Webshop",
+    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.pour":"Verkooppunten","nav.gallery":"Galerie","nav.about":"Over ons","foot.terms":"Voorwaarden webshop","nav.menu":"Menu","nav.cta":"Voor horeca","nav.shop":"Webshop",
     "order.eyebrow":"","order.title":"Bestel <em class='plain'>ambucha.</em>",
     "order.lead":"Heb je een bar, winkel of evenement? Laat ons weten wat je zoekt en we nemen contact met je op over prijs en levering. Wil je gewoon een doos thuis? Bestel die in onze <a href='https://shop.ambucha.com'>webshop</a>.",
     "order.name":"Naam","order.company":"Bedrijf / zaak","order.email":"E-mail","order.emailPh":"jij@email.nl",
     "order.type":"Bestellen als","order.type1":"Zaak / horeca","order.type2":"Winkel / retailer","order.type3":"Evenement","order.type4":"Thuis",
     "order.msg":"Wat wil je bestellen? <span class='opt'>(aantal, smaken, timing)</span>","order.msgPh":"Vertel ons hoeveel je wilt, welke smaken en timing",
-    "order.submit":"Verstuur bestelaanvraag","order.note":"We reageren via het opgegeven e-mailadres, meestal binnen twee werkdagen.",
+    "order.submit":"Verstuur bestelaanvraag","order.note":"We reageren via het opgegeven e-mailadres, meestal binnen twee werkdagen. Lees onze <a href='ambucha-privacy.html'>privacyverklaring</a>.",
     "order.success":"Bedankt! Je aanvraag is verstuurd, we nemen snel contact op."
   };
   function apply(l){

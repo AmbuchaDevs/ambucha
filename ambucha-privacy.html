@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · ambucha</title>
+<meta name="description" content="How Ambucha B.V. handles personal data and cookies on ambucha.com.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#E5286E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FDFBF8; --cream-deep:#F5EEE6; --ink:#191311; --ink-soft:#61544D;
+    --line:rgba(25,19,17,.13);
+    --berry-a:#E5286E; --berry-b:#7C2050; --berry-g:#E0187A;
+    --fx-a:var(--berry-a); --fx-b:var(--berry-b); --fx-g:var(--berry-g);
+    --serif:"Playfair Display", Georgia, serif; --sans:"Montserrat", -apple-system, sans-serif; --maxw:1220px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+  ::selection{background:var(--fx-a);color:var(--cream)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:14px 28px;border-radius:100px;border:1px solid var(--ink);text-decoration:none;color:var(--ink);transition:opacity .25s ease,background .25s ease,color .25s ease}
+  .btn.solid{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .btn.solid:hover{opacity:.88}
+  .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--cream) 86%,transparent);border-bottom:1px solid var(--line)}
+  .nav{max-width:var(--maxw);margin:0 auto;padding:15px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+  .nav-left{justify-self:start}
+  .nav-right{justify-self:end;display:flex;align-items:center;gap:10px}
+  body .btn.nav-shop{background:transparent;color:var(--ink);border-color:var(--ink)}
+  body .btn.nav-shop:hover,body .btn.nav-shop:focus-visible{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  @media(max-width:760px){.nav-shop{display:none!important}}
+  .nav .wordmark{justify-self:center}
+  .wordmark{font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);font-weight:440;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1}
+  .nav-cta{padding:15px 32px;font-size:12px;letter-spacing:.16em}
+  @media(max-width:760px){.wordmark{font-size:26px}.nav-cta{padding:11px 18px;font-size:10px;letter-spacing:.1em}.nav{gap:10px;padding:13px 18px}}
+  .nav-left{display:flex;align-items:center;gap:16px}
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:0;border-radius:100px;padding:0;background:transparent}
+  .lang-btn{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.08em;padding:5px 6px;border:0;border-radius:100px;color:#cdc6bd;background:transparent;cursor:pointer;transition:color .2s ease}
+  .lang-toggle .lang-btn + .lang-btn{border-left:1px solid rgba(25,19,17,.12)}
+  .lang-btn:hover{color:#9b8f83}
+  .lang-btn[aria-pressed="true"]{background:transparent;color:#8a7f74}
+  .lang-btn:focus-visible{outline:2px solid var(--fx-a);outline-offset:2px}
+  .menu{position:relative}
+  .menu-btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:100px;padding:11px 18px;cursor:pointer;transition:background .2s ease}
+  .menu-btn:hover{background:rgba(25,19,17,.05)}
+  .menu-btn:focus-visible{outline:2px solid var(--fx-a);outline-offset:2px}
+  .menu-ico{display:inline-flex;flex-direction:column;justify-content:center;gap:3.5px;width:15px}
+  .menu-ico span{height:1.5px;width:100%;background:var(--ink);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+  .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] .menu-ico span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  .menu-panel{position:absolute;top:calc(100% + 12px);left:0;min-width:236px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:1px;box-shadow:0 30px 60px -28px rgba(25,19,17,.38);z-index:80}
+  .menu-panel[hidden]{display:none}
+  .menu-panel a{padding:11px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .18s ease}
+  .menu-panel a:hover{background:rgba(25,19,17,.05)}
+  .menu-panel a[aria-current="page"]{color:var(--fx-a)}
+  .menu-panel a.cta{background:var(--ink);color:var(--cream);justify-content:center;text-align:center;margin-bottom:6px}
+  .menu-panel a.cta:hover{background:var(--ink);opacity:.9}
+  @media(max-width:520px){.menu-btn>span:not(.menu-ico){display:none}.menu-btn{padding:11px 14px}}
+
+  main{flex:1}
+  .page-hero{padding:110px 28px 54px;text-align:center;max-width:var(--maxw);margin:0 auto;width:100%}
+  .sec-eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.46em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:20px}
+  h1{font-family:var(--serif);font-weight:340;font-size:clamp(46px,7.4vw,88px);line-height:1;letter-spacing:-.03em}
+  h1 em{font-style:italic;font-weight:420;background:linear-gradient(100deg,var(--fx-a),var(--fx-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-lead{margin:26px auto 0;max-width:46ch;font-size:16.5px;line-height:1.7;color:var(--ink-soft)}
+
+  /* ---- story ---- */
+  .about-story{max-width:680px;margin:0 auto;padding:0 28px 20px}
+  .about-story p{font-size:17px;line-height:1.85;color:var(--ink);margin-bottom:26px}
+  .about-story p:last-child{margin-bottom:0}
+  .about-pull{font-family:var(--serif);font-style:italic;font-weight:420;font-size:clamp(28px,4.4vw,42px)!important;line-height:1.2;text-align:center;background:linear-gradient(100deg,var(--fx-a),var(--fx-b));-webkit-background-clip:text;background-clip:text;color:transparent;margin:46px 0!important}
+
+  /* ---- facts strip ---- */
+  .about-facts{max-width:var(--maxw);margin:64px auto 0;padding:44px 28px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line)}
+  .about-facts .fact{text-align:center}
+  .about-facts .fact b{display:block;font-family:var(--serif);font-weight:420;font-size:clamp(20px,2.4vw,28px);margin-bottom:8px}
+  .about-facts .fact span{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  @media(max-width:700px){.about-facts{grid-template-columns:repeat(2,1fr);row-gap:32px}}
+
+  .about-cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:48px 28px 110px}
+
+  .legal{max-width:720px;margin:0 auto;padding:0 28px 110px;font-size:16px;line-height:1.75}
+  .legal h2{font-family:var(--serif);font-weight:420;font-size:26px;line-height:1.25;margin:44px 0 12px}
+  .legal p{margin-bottom:16px}
+  .legal ul{margin:0 0 16px;padding-left:20px}
+  .legal li{margin-bottom:10px}
+  .legal a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
+  .legal a:hover{color:var(--fx-a)}
+  html[lang="nl"] .legal [lang="en"],html[lang="en"] .legal [lang="nl"]{display:none}
+
+  footer{border-top:1px solid var(--line);padding:44px 28px;background:var(--cream-deep)}
+  .foot{max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot .wordmark{font-size:30px}
+  .foot-legal{font-size:12px;color:var(--ink-soft);max-width:60ch}
+  .foot-legal a{color:inherit;text-underline-offset:3px}
+  .foot-legal .nix{font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main">
+    <div class="nav-left">
+      <div class="lang-toggle" role="group" aria-label="Language / Taal">
+        <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang="nl" aria-pressed="true">NL</button>
+      </div>
+      <div class="menu">
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-panel" aria-haspopup="true">
+          <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span data-i18n="nav.menu">Menu</span>
+        </button>
+        <div class="menu-panel" id="menu-panel" hidden>
+          <a href="https://shop.ambucha.com" data-i18n="nav.shop">Shop</a>
+          <a href="index.html#flavors" data-i18n="nav.flavors">Flavors</a>
+          <a href="index.html#story" data-i18n="nav.made">How it's made</a>
+          <a href="index.html#horeca" data-i18n="nav.horeca">For horeca</a>
+          <a href="index.html#tasting" data-i18n="nav.tasting">Request a tasting</a>
+          <a href="index.html#pour" data-i18n="nav.pour">Where we pour</a>
+          <a href="ambucha-about.html" data-i18n="nav.about">About us</a>
+        </div>
+      </div>
+    </div>
+    <a class="wordmark" href="index.html#top">ambucha</a>
+    <div class="nav-right">
+      <a class="btn nav-cta nav-shop" href="https://shop.ambucha.com" data-i18n="nav.shop">Shop</a>
+      <a class="btn solid nav-cta" href="ambucha-order.html" data-i18n="nav.cta">For horeca</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <h1 data-i18n="pv.h1">Privacy</h1>
+    <p class="page-lead" data-i18n="pv.lead">What we do with your personal data on ambucha.com.</p>
+  </section>
+  <section class="legal">
+    <div lang="en">
+<h2>Who we are</h2>
+<p>Ambucha B.V. is responsible for the personal data described here.<br>Hasebroekstraat 11-3, 1053 CL Amsterdam, the Netherlands<br>KvK 42092734 · VAT NL869681357B01<br><a href="mailto:info@ambucha.com">info@ambucha.com</a> · +31 6 1322 0077</p>
+<p>This statement covers ambucha.com and the emails we exchange with you. Our webshop, shop.ambucha.com, has its own <a href="https://shop.ambucha.com/policies/privacy-policy">privacy policy</a>.</p>
+<h2>What we collect, and why</h2>
+<ul>
+<li><b>Tasting requests and order enquiries.</b> Your name, email address, venue or company, what kind of customer you are, and what you write in your message. We use this to answer you, plan a tasting or make you an offer. The legal ground is that you ask us to take steps before a possible agreement, or our legitimate interest in answering your message.</li>
+<li><b>Gallery guest list.</b> Your name, email address, role and message. We use this only to invite you to Gallery events, with your consent. You can withdraw it at any time by emailing us.</li>
+<li><b>Emails you send us.</b> Your contact details and what you write, so we can reply. The legal ground is our legitimate interest in doing so.</li>
+<li><b>Technical data.</b> When you open the site, your browser sends your IP address and browser details to the services that deliver it. This is needed to show the site and keep it secure, which is our legitimate interest.</li>
+</ul>
+<p>We don't sell your data and we don't make automated decisions about you.</p>
+<h2>Who we share it with</h2>
+<p>We use these services to run the site and answer you:</p>
+<ul>
+<li><b>Web3Forms</b> sends the forms on this site to our inbox. It is run from India.</li>
+<li><b>Microsoft 365</b> holds our email, and <b>monday.com</b> our customer records.</li>
+<li><b>Cloudflare</b> hosts this website.</li>
+<li><b>Google Fonts</b>, <b>unpkg</b> and <b>OpenStreetMap</b> deliver the fonts and the map. They receive your IP address when these load.</li>
+</ul>
+<p>Some of these companies are outside the European Economic Area, or may process data there. Email us if you would like to know more about how your data is protected in that case. We also share data when the law requires it.</p>
+<h2>How long we keep it</h2>
+<p>We keep requests and our emails about them for up to 2 years after our last contact. If you become a customer, we keep invoices and the records that go with them for 7 years, as Dutch tax law requires. Guest list details stay until you ask us to remove them, or until we stop organising Gallery events.</p>
+<h2 id="cookies">Cookies</h2>
+<p>ambucha.com places no analytics, advertising or tracking cookies. We save two things in your own browser: the language you chose, and that you confirmed you are 18 or over. They are needed for the site to work as you asked, stay on your device and aren't sent to us. You can remove them in your browser settings.</p>
+<p>Our webshop does use cookies. It asks for your choice when you visit.</p>
+<h2>Your rights</h2>
+<p>You can ask us to show, correct, delete or transfer your data, or to limit how we use it. You can also object to our use of it, and withdraw consent you gave. Email <a href="mailto:info@ambucha.com">info@ambucha.com</a> and we'll reply within one month.</p>
+<p>Not happy with how we handle your data? Tell us, so we can put it right. You can also complain to the Dutch data protection authority, the <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+<h2>Changes</h2>
+<p>If we change how we handle personal data, we update this page. Last updated: 22 December 2026.</p>
+    </div>
+    <div lang="nl">
+<h2>Wie we zijn</h2>
+<p>Ambucha B.V. is verantwoordelijk voor de persoonsgegevens die hier staan.<br>Hasebroekstraat 11-3, 1053 CL Amsterdam<br>KvK 42092734 · Btw NL869681357B01<br><a href="mailto:info@ambucha.com">info@ambucha.com</a> · +31 6 1322 0077</p>
+<p>Deze verklaring geldt voor ambucha.com en voor de e-mails tussen jou en ons. Onze webshop, shop.ambucha.com, heeft een eigen <a href="https://shop.ambucha.com/policies/privacy-policy">privacybeleid</a>.</p>
+<h2>Wat we verzamelen, en waarom</h2>
+<ul>
+<li><b>Aanvragen voor een proeverij of bestelling.</b> Je naam, e-mailadres, zaak of bedrijf, wat voor klant je bent en wat je in je bericht schrijft. Hiermee antwoorden we je, plannen we een proeverij of doen we een aanbod. De grondslag is dat je ons vraagt om stappen te zetten vóór een mogelijke overeenkomst, of ons gerechtvaardigd belang om je bericht te beantwoorden.</li>
+<li><b>Gastenlijst van de Gallery.</b> Je naam, e-mailadres, rol en bericht. We gebruiken dit alleen om je uit te nodigen voor Gallery-evenementen, met jouw toestemming. Die kun je altijd intrekken door ons te mailen.</li>
+<li><b>E-mails die je ons stuurt.</b> Je contactgegevens en wat je schrijft, zodat we kunnen antwoorden. De grondslag is ons gerechtvaardigd belang om dat te doen.</li>
+<li><b>Technische gegevens.</b> Als je de site opent, stuurt je browser je IP-adres en browsergegevens naar de diensten die de site leveren. Dat is nodig om de site te tonen en te beveiligen, en dat is ons gerechtvaardigd belang.</li>
+</ul>
+<p>We verkopen je gegevens niet en nemen geen geautomatiseerde besluiten over je.</p>
+<h2>Met wie we gegevens delen</h2>
+<p>We gebruiken deze diensten voor de site en om je te antwoorden:</p>
+<ul>
+<li><b>Web3Forms</b> stuurt de formulieren op deze site naar onze inbox. Het bedrijf werkt vanuit India.</li>
+<li><b>Microsoft 365</b> bewaart onze e-mail en <b>monday.com</b> onze klantgegevens.</li>
+<li><b>Cloudflare</b> host deze website.</li>
+<li><b>Google Fonts</b>, <b>unpkg</b> en <b>OpenStreetMap</b> leveren de lettertypen en de kaart. Zij ontvangen je IP-adres wanneer die laden.</li>
+</ul>
+<p>Sommige van deze bedrijven zitten buiten de Europese Economische Ruimte, of kunnen gegevens daar verwerken. Mail ons als je wilt weten hoe je gegevens dan beschermd zijn. We delen ook gegevens als de wet dat verplicht.</p>
+<h2>Hoe lang we gegevens bewaren</h2>
+<p>We bewaren aanvragen en onze e-mails daarover tot 2 jaar na ons laatste contact. Word je klant, dan bewaren we facturen en de bijbehorende administratie 7 jaar, zoals de Belastingdienst eist. Gegevens van de gastenlijst bewaren we tot je vraagt ze te verwijderen, of tot we geen Gallery-evenementen meer organiseren.</p>
+<h2>Cookies</h2>
+<p>ambucha.com plaatst geen analytische, advertentie- of trackingcookies. We slaan twee dingen op in je eigen browser: de taal die je koos, en dat je hebt bevestigd dat je 18 jaar of ouder bent. Die zijn nodig om de site te laten werken zoals je vroeg, blijven op je apparaat en worden niet naar ons gestuurd. Je kunt ze verwijderen in je browserinstellingen.</p>
+<p>Onze webshop gebruikt wel cookies. Daar vragen we om je keuze als je de shop bezoekt.</p>
+<h2>Jouw rechten</h2>
+<p>Je kunt ons vragen je gegevens te laten zien, te verbeteren, te verwijderen of over te dragen, of het gebruik ervan te beperken. Je kunt ook bezwaar maken tegen het gebruik en toestemming intrekken. Mail naar <a href="mailto:info@ambucha.com">info@ambucha.com</a>, dan antwoorden we binnen een maand.</p>
+<p>Niet tevreden over hoe we met je gegevens omgaan? Laat het ons weten, dan lossen we het op. Je kunt ook een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+<h2>Wijzigingen</h2>
+<p>Als we anders met persoonsgegevens omgaan, passen we deze pagina aan. Laatst bijgewerkt: 22 december 2026.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <a class="wordmark" href="index.html#top">ambucha</a>
+    <div class="foot-legal">
+      <span>© 2026 Ambucha B.V. · Hasebroekstraat 11-3, 1053 CL Amsterdam · KvK 42092734 · Btw / VAT NL869681357B01 · info@ambucha.com</span><br>
+      <span><a href="ambucha-privacy.html">Privacy &amp; cookies</a> · <a href="https://shop.ambucha.com/policies/terms-of-service" data-i18n="foot.terms">Webshop terms</a></span><br>
+      <span class="nix">NIX18 · Geen 18, geen alcohol · Drink responsibly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* language toggle (EN/NL) */
+(function(){
+  var NL = {
+    "nav.flavors":"Smaken","nav.made":"Productiewijze","nav.horeca":"Voor horeca","nav.tasting":"Proeverij aanvragen","nav.pour":"Verkooppunten","nav.about":"Over ons","foot.terms":"Voorwaarden webshop","nav.menu":"Menu","nav.cta":"Voor horeca","nav.shop":"Webshop",
+    "pv.h1":"Privacy","pv.lead":"Wat we doen met je persoonsgegevens op ambucha.com."
+  };
+  function apply(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if(l==='nl' && NL[k]!==undefined){
+        if(el.dataset.en===undefined) el.dataset.en = el.innerHTML;
+        el.innerHTML = NL[k];
+      } else if(l==='en' && el.dataset.en!==undefined){
+        el.innerHTML = el.dataset.en;
+      }
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang===l)); });
+    try{ localStorage.setItem('ambucha-lang', l); }catch(e){}
+  }
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.dataset.lang); });
+  });
+  var start = "nl";
+  try{
+    var saved = localStorage.getItem('ambucha-lang');
+    if(saved==='nl' || saved==='en') start = saved;
+  }catch(e){}
+  apply(start);
+})();
+
+(function(){
+  var btn=document.getElementById('menu-btn'), panel=document.getElementById('menu-panel');
+  if(!btn||!panel) return;
+  function close(){btn.setAttribute('aria-expanded','false');panel.hidden=true;}
+  function open(){btn.setAttribute('aria-expanded','true');panel.hidden=false;}
+  btn.addEventListener('click',function(e){e.stopPropagation();panel.hidden?open():close();});
+  document.addEventListener('click',function(e){if(!panel.hidden && !btn.contains(e.target) && !panel.contains(e.target)) close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
+  panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+})();
+</script>
+</body>
+</html>
